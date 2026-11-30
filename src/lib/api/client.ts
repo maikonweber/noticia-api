@@ -18,6 +18,7 @@ import type {
   WhatsAppPeerGroup,
   WhatsAppSession,
 } from "./types";
+import { normalizeArticle } from "@/lib/articles";
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -53,7 +54,7 @@ function toSearchParams(
 export async function fetchArticles(
   params: ArticlesQuery = {},
 ): Promise<ArticlesResponse> {
-  return apiFetch<ArticlesResponse>(
+  const data = await apiFetch<ArticlesResponse>(
     `/articles${toSearchParams({
       category: params.category,
       sourceName: params.sourceName,
@@ -69,10 +70,12 @@ export async function fetchArticles(
     })}`,
     { cache: "no-store" },
   );
+  return { ...data, items: data.items.map(normalizeArticle) };
 }
 
 export async function fetchArticle(id: number): Promise<Article> {
-  return apiFetch<Article>(`/articles/${id}`, { cache: "no-store" });
+  const article = await apiFetch<Article>(`/articles/${id}`, { cache: "no-store" });
+  return normalizeArticle(article);
 }
 
 export async function fetchSources(params?: {

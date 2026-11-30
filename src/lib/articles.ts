@@ -1,10 +1,26 @@
 import type { Article } from "@/lib/api/types";
+import { sanitizePlainText } from "@/lib/htmlText";
 
 export const ARTICLE_PREVIEW_MAX_LENGTH = 180;
 
+export function normalizeArticle<T extends Article>(article: T): T {
+  return {
+    ...article,
+    title: sanitizePlainText(article.title) || article.title,
+    summary: article.summary == null || article.summary === ""
+      ? article.summary
+      : sanitizePlainText(article.summary) || article.summary,
+    body:
+      article.body == null || article.body === ""
+        ? article.body
+        : sanitizePlainText(article.body) || article.body,
+  };
+}
+
 export function getArticleDisplayText(article: Article): string {
-  if (article.summary?.trim()) return article.summary.trim();
-  return article.title;
+  const summary = article.summary ? sanitizePlainText(article.summary) : "";
+  if (summary) return summary;
+  return sanitizePlainText(article.title) || article.title;
 }
 
 export function getArticlePreview(
