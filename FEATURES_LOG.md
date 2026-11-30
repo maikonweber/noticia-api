@@ -11,6 +11,7 @@
 - **Rollback** (volta ao estado de produção anterior, mantendo a correção de entidades de 27/11):
   - API: `cd /apps/production/notice-api && git checkout 9f2b3c2 && pm2 restart notice-api --update-env && pm2 save`
   - Frontend (rápido, sem rebuild): `cd /apps/production/notice-api/frontend && git checkout b9cc426 && rm -rf .next && cp -a /root/backups/notice-api/frontend-next-20261130-125727 .next && pm2 restart notice-frontend --update-env && pm2 save`
+- **Merge** (2026-11-30, America/Sao_Paulo): `feature/related-news` integrada por fast-forward na `master` da API (`4a42dee`) e na `main` do frontend (`6d3cf97`). O commit de AdSense `7e9ea86` já estava na `main` remota do GitHub e permanece no histórico. A branch `feature/related-news` foi mantida no remoto. As cópias de produção passaram a apontar para a branch principal no mesmo commit (sem rebuild nem restart: árvore idêntica à que já rodava).
 
 ## 2026-11-27 — Google AdSense (branch `feat/adsense`)
 - Meta `google-adsense-account` (`ca-pub-1638014307034538`) no layout raiz e script Auto Ads (`adsbygoogle.js`) no `<head>` nativo, sem `next/script`.
