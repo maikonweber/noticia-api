@@ -9,6 +9,7 @@ import type {
   IngestionResult,
   OfferGroup,
   OfferGroupsResponse,
+  RelatedArticlesResponse,
   SourcesResponse,
   StatsResponse,
   VulnerabilitiesQuery,
@@ -76,6 +77,22 @@ export async function fetchArticles(
 export async function fetchArticle(id: number): Promise<Article> {
   const article = await apiFetch<Article>(`/articles/${id}`, { cache: "no-store" });
   return normalizeArticle(article);
+}
+
+/** Notícias relacionadas; nunca lança (a página da notícia não deve quebrar por isso). */
+export async function fetchRelatedArticles(
+  id: number,
+  limit = 6,
+): Promise<RelatedArticlesResponse["items"]> {
+  try {
+    const data = await apiFetch<RelatedArticlesResponse>(
+      `/articles/${id}/related?limit=${limit}`,
+      { next: { revalidate: 300 } },
+    );
+    return data.items.map(normalizeArticle);
+  } catch {
+    return [];
+  }
 }
 
 export async function fetchSources(params?: {

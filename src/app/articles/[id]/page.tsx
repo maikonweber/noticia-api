@@ -7,7 +7,8 @@ import { ArticleBody } from "@/components/articles/ArticleBody";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ShareButton } from "@/components/articles/ShareButton";
 import { OnePieceBadge, SpoilerBadge, SpoilerReveal } from "@/components/articles/SpoilerReveal";
-import { fetchArticle } from "@/lib/api/client";
+import { fetchArticle, fetchRelatedArticles } from "@/lib/api/client";
+import { RelatedArticles } from "@/components/articles/RelatedArticles";
 import { CATEGORY_LABEL } from "@/lib/categories";
 import { formatArticleDate } from "@/lib/format";
 import {
@@ -42,6 +43,7 @@ export default async function ArticlePage({ params }: Props) {
   if (!Number.isFinite(numId) || numId < 1) notFound();
 
   let article;
+  const relatedPromise = fetchRelatedArticles(numId, 6);
   try {
     article = await fetchArticle(numId);
   } catch (err) {
@@ -58,6 +60,7 @@ export default async function ArticlePage({ params }: Props) {
     CATEGORY_LABEL[article.category] ?? article.category;
   const categoryHref = categoryPath(article.category);
   const publishedIso = article.publishedAt ?? article.collectedAt;
+  const related = await relatedPromise;
 
   return (
     <>
@@ -189,6 +192,8 @@ export default async function ArticlePage({ params }: Props) {
             </Link>
             .
           </p>
+
+          <RelatedArticles items={related} categoryLabel={categoryLabel} />
 
           <div className="mt-10 lg:hidden">
             <SidebarBanner limit={2} slot={2} title="Ofertas Shopee" />

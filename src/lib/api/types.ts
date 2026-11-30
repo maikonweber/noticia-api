@@ -33,6 +33,17 @@ export type Article = {
   isSpoiler?: boolean;
 };
 
+export type RelatedArticle = Article & {
+  /** "topic" = mesmo assunto (palavras do título); "category" = mais recentes da categoria */
+  relatedBy: "topic" | "category";
+};
+
+export type RelatedArticlesResponse = {
+  articleId: number;
+  keywords: string[];
+  items: RelatedArticle[];
+};
+
 /** Alias alinhado ao contrato notice-api */
 export type ArticlesListResponse = ArticlesResponse;
 
