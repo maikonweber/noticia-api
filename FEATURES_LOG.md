@@ -5,7 +5,7 @@
 - Enquanto há um termo, a busca cobre **todas as categorias** (`searchScope=all`) e mostra o total “em todas as categorias”. O termo é destacado nos cards (`mark.search-hit`). Se não houver resultado, aparece um estado vazio com o termo pesquisado e o botão “Limpar busca”.
 - Arquivos: `src/lib/searchHighlight.ts`, `src/components/articles/HighlightedText.tsx`, `SearchBar.tsx`, `EmptyState.tsx`, `ArticleCard.tsx`, `FeedView.tsx`, `src/lib/api/types.ts`, `src/lib/api/client.ts`, `src/app/globals.css`.
 - **Rollback:** voltar o frontend de produção para `main` (commit anterior ao deploy), `npm run build` e `pm2 restart notice-frontend --update-env && pm2 save`. A API tem rollback próprio no FEATURES_LOG do repositório `notice-api`.
-- Integração em produção: branch `deploy/notice` (junta `feat/better-search` e `feat/card-images`), sem merge na `main`.
+- **Merge** (2026-12-02, America/Sao_Paulo): `deploy/notice` (imagens nos cards + busca melhor, já contendo `feat/card-images` e `feat/better-search`) integrada por fast-forward na `main` (`0a31605`). As branches `feat/card-images`, `feat/better-search` e `deploy/notice` foram mantidas no remoto. A cópia de produção passou a apontar para a `main`.
 
 ## 2026-12-02 — Imagens nos cards (branch `feat/card-images`)
 - API: nova coluna `articles.image_url` (migration `011_article_image.sql`). A ingestão captura a imagem de cada item RSS/Atom nesta ordem: `enclosure` (type image), `media:content` / `media:thumbnail` (prefere a maior), `itunes:image`, `<img>` no `description`/`content:encoded`. URLs relativas são resolvidas; ícones/pixels 1×1 e caminhos de tema (ex. toc-oferta) são descartados. ISO-8859-1 dos feeds continua decodificado pelo `fetchText`.
@@ -15,6 +15,7 @@
 - **Rollback**
   - Código: `cd /apps/production/notice-api && git checkout master && pm2 restart notice-api notice-worker --update-env && cd frontend && git checkout main && npm run build && pm2 restart notice-frontend --update-env && pm2 save` (use o SHA de `master`/`main` de antes do deploy desta branch; se o deploy foi em `deploy/notice`, volte a esse commit anterior).
   - Schema (opcional): `ALTER TABLE articles DROP COLUMN IF EXISTS image_url;` — só depois de reverter o código. Restaurar o dump da tabela se necessário.
+- **Merge** (2026-12-02, America/Sao_Paulo): também entrou na `main` no fast-forward de `deploy/notice` (`0a31605`). A branch `feat/card-images` foi mantida no remoto.
 
 ## 2026-11-30 — Notícias relacionadas / "Leia também" (branch `feature/related-news`, API `741c1af`, frontend `cfb7f58`)
 - API: `GET /articles/:id/related?limit=6` (máx. 20) — retorna `{ articleId, keywords, items[] }`, cada item com `relatedBy: "topic" | "category"`.
