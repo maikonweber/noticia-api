@@ -94,7 +94,15 @@ function trigramSimilarity(a: string, b: string): number {
 export function tokenMatchesWord(token: string, word: string): boolean {
   const normalized = normalizeSearchText(word);
   if (!normalized) return false;
-  if (normalized.includes(token) || token.includes(normalized)) return true;
+  if (normalized === token) return true;
+  if (token.length >= 4 && normalized.length >= 4) {
+    if (
+      (normalized.startsWith(token) || token.startsWith(normalized)) &&
+      Math.abs(token.length - normalized.length) <= 2
+    ) {
+      return true;
+    }
+  }
   if (token.length < 4 || normalized.length < 4) return false;
   if (token[0] !== normalized[0]) return false;
   if (Math.abs(token.length - normalized.length) > 2) return false;
