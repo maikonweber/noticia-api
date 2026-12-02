@@ -87,6 +87,8 @@ export type ArticlesQuery = {
   sourceName?: string;
   sourceType?: SourceType;
   q?: string;
+  searchScope?: "all" | "category";
+  boostCategory?: Category | string;
   from?: string;
   to?: string;
   topic?: "one-piece";

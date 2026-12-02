@@ -1,5 +1,12 @@
 # FEATURES_LOG — Notice (news.muttercorp.com.br)
 
+## 2026-12-02 — Busca melhor em título e resumo (branch `feat/better-search`)
+- A caixa de busca do feed passa a consultar título e resumo, com tolerância a acentos e erros de digitação (API `feat/better-search`). Placeholder: “Buscar notícias…”.
+- Enquanto há um termo, a busca cobre **todas as categorias** (`searchScope=all`) e mostra o total “em todas as categorias”. O termo é destacado nos cards (`mark.search-hit`). Se não houver resultado, aparece um estado vazio com o termo pesquisado e o botão “Limpar busca”.
+- Arquivos: `src/lib/searchHighlight.ts`, `src/components/articles/HighlightedText.tsx`, `SearchBar.tsx`, `EmptyState.tsx`, `ArticleCard.tsx`, `FeedView.tsx`, `src/lib/api/types.ts`, `src/lib/api/client.ts`, `src/app/globals.css`.
+- **Rollback:** voltar o frontend de produção para `main` (commit anterior ao deploy), `npm run build` e `pm2 restart notice-frontend --update-env && pm2 save`. A API tem rollback próprio no FEATURES_LOG do repositório `notice-api`.
+- Integração em produção: branch `deploy/notice` (junta `feat/better-search` e `feat/card-images`), sem merge na `main`.
+
 ## 2026-12-02 — Imagens nos cards (branch `feat/card-images`)
 - API: nova coluna `articles.image_url` (migration `011_article_image.sql`). A ingestão captura a imagem de cada item RSS/Atom nesta ordem: `enclosure` (type image), `media:content` / `media:thumbnail` (prefere a maior), `itunes:image`, `<img>` no `description`/`content:encoded`. URLs relativas são resolvidas; ícones/pixels 1×1 e caminhos de tema (ex. toc-oferta) são descartados. ISO-8859-1 dos feeds continua decodificado pelo `fetchText`.
 - Artigos já no banco: `scripts/backfill-article-images.js` reconsulta o feed da fonte e, se ainda faltar, busca `og:image`/`twitter:image` só do prefixo do HTML (timeout 7s, máx. 64 KiB, sem IPs privados). Não apaga artigos.
