@@ -3,16 +3,20 @@ import type { Article } from "@/lib/api/types";
 import { getArticlePreview } from "@/lib/articles";
 import { CATEGORY_LABEL } from "@/lib/categories";
 import { RelativeTime } from "@/components/ui/RelativeTime";
+import { HighlightedText } from "@/components/articles/HighlightedText";
 import {
   OnePieceBadge,
   SpoilerBadge,
   SpoilerReveal,
 } from "@/components/articles/SpoilerReveal";
+import { previewAroundMatch } from "@/lib/searchHighlight";
 
-export function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article, highlightQuery }: { article: Article; highlightQuery?: string }) {
   const iso = article.publishedAt ?? article.collectedAt;
-  const preview = getArticlePreview(article);
-  const showPreview = preview !== article.title;
+  const preview = highlightQuery
+    ? previewAroundMatch(article.summary || article.title, highlightQuery)
+    : getArticlePreview(article);
+  const showPreview = Boolean(preview) && preview !== article.title;
   const hideSpoiler = Boolean(article.isSpoiler);
 
   return (
@@ -39,7 +43,7 @@ export function ArticleCard({ article }: { article: Article }) {
             href={`/articles/${article.id}`}
             className="text-[var(--foreground)] after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-[var(--accent)]"
           >
-            {article.title}
+            <HighlightedText text={article.title} query={highlightQuery} />
           </Link>
         </SpoilerReveal>
       </h2>
@@ -47,7 +51,7 @@ export function ArticleCard({ article }: { article: Article }) {
       {showPreview ? (
         <SpoilerReveal enabled={hideSpoiler}>
           <p className="mb-3 line-clamp-3 text-sm leading-relaxed text-[var(--muted)]">
-            {preview}
+            <HighlightedText text={preview} query={highlightQuery} />
           </p>
         </SpoilerReveal>
       ) : null}

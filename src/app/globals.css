@@ -148,3 +148,12 @@ body::after {
 ::selection {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
+
+/* Destaque dos termos da busca */
+mark.search-hit {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: inherit;
+  font-weight: 650;
+  border-radius: 0.2em;
+  padding: 0 0.12em;
+}

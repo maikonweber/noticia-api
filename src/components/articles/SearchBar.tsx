@@ -11,6 +11,10 @@ export function SearchBar({ value, onChange }: Props) {
   const [draft, setDraft] = useState(value);
 
   useEffect(() => {
+    setDraft(value);
+  }, [value]);
+
+  useEffect(() => {
     const t = setTimeout(() => {
       if (draft !== value) onChange(draft);
     }, 400);
@@ -18,12 +22,12 @@ export function SearchBar({ value, onChange }: Props) {
   }, [draft, value, onChange]);
 
   return (
-    <div className="relative">
+    <div className="relative" role="search">
       <input
         type="search"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        placeholder="Buscar no título…"
+        placeholder="Buscar notícias…"
         enterKeyHint="search"
         className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3 pl-10 pr-4 text-base outline-none sm:py-2.5 sm:text-sm ring-[var(--accent)] placeholder:text-[var(--muted)] focus:ring-2"
         aria-label="Buscar notícias"

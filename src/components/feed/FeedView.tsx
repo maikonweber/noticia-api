@@ -45,8 +45,10 @@ export function FeedView({ category, topic, initialArticles }: Props) {
   };
 
   const listParams = {
-    category,
+    category: q ? undefined : category,
     q: q || undefined,
+    searchScope: q ? "all" as const : undefined,
+    boostCategory: q ? category : undefined,
     sourceName,
     topic: category === "animes" ? topic : undefined,
     onePiece: category === "animes" && topic === "one-piece" ? true : undefined,
@@ -115,18 +117,19 @@ export function FeedView({ category, topic, initialArticles }: Props) {
           )}
 
           {articlesQuery.isSuccess && total === 0 && (
-            <EmptyState showAdminLink={showAdmin} />
+            <EmptyState showAdminLink={showAdmin} query={q || undefined} onClear={q ? () => handleSearch("") : undefined} />
           )}
 
           {articlesQuery.isSuccess && total > 0 && (
             <div className="space-y-4 sm:space-y-6">
               <p className="text-xs text-[var(--muted)]">
                 {total} {total === 1 ? "notícia encontrada" : "notícias encontradas"}
+                {q ? " em todas as categorias" : ""}
               </p>
               <div className="grid gap-3 sm:gap-4">
                 {items.map((article, index) => (
                   <div key={article.id} className="contents">
-                    <ArticleCard article={article} />
+                    <ArticleCard article={article} highlightQuery={q || undefined} />
                     {(index === 2 || index === 7 || index === 14) && (
                       <InlineBanner
                         page={page + index}

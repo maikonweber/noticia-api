@@ -61,6 +61,8 @@ export async function fetchArticles(
       sourceName: params.sourceName,
       sourceType: params.sourceType,
       q: params.q,
+      searchScope: params.searchScope,
+      boostCategory: params.boostCategory,
       from: params.from,
       to: params.to,
       topic: params.topic,
