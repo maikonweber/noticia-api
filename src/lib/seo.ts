@@ -189,6 +189,7 @@ export function buildArticleMetadata(article: Article): Metadata {
       );
   const path = articlePath(article.id);
   const published = article.publishedAt ?? article.collectedAt;
+  const ogImage = !article.isSpoiler && article.imageUrl ? article.imageUrl : undefined;
 
   return {
     title: safeTitle,
@@ -210,11 +211,13 @@ export function buildArticleMetadata(article: Article): Metadata {
       section: categoryLabel,
       authors: article.sourceName ? [article.sourceName] : undefined,
       tags: [categoryLabel, "notícias"],
+      images: ogImage ? [{ url: ogImage, alt: safeTitle }] : undefined,
     },
     twitter: {
-      card: "summary_large_image",
+      card: ogImage ? "summary_large_image" : "summary",
       title: safeTitle,
       description,
+      images: ogImage ? [ogImage] : undefined,
     },
   };
 }
@@ -256,6 +259,7 @@ export function buildNewsArticleJsonLd(article: Article) {
     },
     articleSection: categoryLabel,
     isAccessibleForFree: true,
+    ...(article.imageUrl && !article.isSpoiler ? { image: article.imageUrl } : {}),
     ...(article.url
       ? {
           isBasedOn: article.url,

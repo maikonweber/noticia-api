@@ -1,5 +1,14 @@
 # FEATURES_LOG — Notice (news.muttercorp.com.br)
 
+## 2026-12-02 — Imagens nos cards (branch `feat/card-images`)
+- API: nova coluna `articles.image_url` (migration `011_article_image.sql`). A ingestão captura a imagem de cada item RSS/Atom nesta ordem: `enclosure` (type image), `media:content` / `media:thumbnail` (prefere a maior), `itunes:image`, `<img>` no `description`/`content:encoded`. URLs relativas são resolvidas; ícones/pixels 1×1 e caminhos de tema (ex. toc-oferta) são descartados. ISO-8859-1 dos feeds continua decodificado pelo `fetchText`.
+- Artigos já no banco: `scripts/backfill-article-images.js` reconsulta o feed da fonte e, se ainda faltar, busca `og:image`/`twitter:image` só do prefixo do HTML (timeout 7s, máx. 64 KiB, sem IPs privados). Não apaga artigos.
+- Frontend (repo noticia-api, mesma branch): thumb no card da lista (16:9 no mobile, 4:3 à esquerda no desktop) e no "Leia também"; imagem na página da matéria; `og:image` e Twitter `summary_large_image` quando há figura e a notícia não é spoiler. Fallback visual no card se não houver imagem ou ela falhar (`<img loading="lazy">`, sem `next/image`, para não abrir o otimizador a dezenas de domínios de feed). Spoilers recebem blur. AdSense e o layout mobile das ofertas/banners não foram alterados.
+- Backups: `/root/backups/notice-api/articles-before-image-YYYYMMDD-HHMMSS.dump` (tabela `articles` antes da migration).
+- **Rollback**
+  - Código: `cd /apps/production/notice-api && git checkout master && pm2 restart notice-api notice-worker --update-env && cd frontend && git checkout main && npm run build && pm2 restart notice-frontend --update-env && pm2 save` (use o SHA de `master`/`main` de antes do deploy desta branch; se o deploy foi em `deploy/notice`, volte a esse commit anterior).
+  - Schema (opcional): `ALTER TABLE articles DROP COLUMN IF EXISTS image_url;` — só depois de reverter o código. Restaurar o dump da tabela se necessário.
+
 ## 2026-11-30 — Notícias relacionadas / "Leia também" (branch `feature/related-news`, API `741c1af`, frontend `cfb7f58`)
 - API: `GET /articles/:id/related?limit=6` (máx. 20) — retorna `{ articleId, keywords, items[] }`, cada item com `relatedBy: "topic" | "category"`.
   - Ranking por palavras do título ponderadas por raridade (IDF) sobre um índice em memória das notícias dos últimos 30 dias (recarregado a cada 5 min, ~10 ms por requisição). Exige 2+ palavras em comum com peso suficiente ou 1 palavra rara (nome próprio). Mesma categoria tem bônus; títulos idênticos (mesma notícia em outra categoria) são descartados.

@@ -9,6 +9,7 @@ import { ShareButton } from "@/components/articles/ShareButton";
 import { OnePieceBadge, SpoilerBadge, SpoilerReveal } from "@/components/articles/SpoilerReveal";
 import { fetchArticle, fetchRelatedArticles } from "@/lib/api/client";
 import { RelatedArticles } from "@/components/articles/RelatedArticles";
+import { ArticleImage } from "@/components/articles/ArticleImage";
 import { CATEGORY_LABEL } from "@/lib/categories";
 import { formatArticleDate } from "@/lib/format";
 import {
@@ -138,6 +139,14 @@ export default async function ArticlePage({ params }: Props) {
               </h1>
             </SpoilerReveal>
           </header>
+
+          <ArticleImage
+            src={article.imageUrl}
+            alt={article.isSpoiler ? "" : article.title}
+            spoiler={Boolean(article.isSpoiler)}
+            priority
+            className="mb-6 aspect-[16/9] w-full rounded-xl"
+          />
 
           {article.summary?.trim() ? (
             <div

@@ -25,6 +25,7 @@ export type Article = {
   title: string;
   url: string | null;
   summary: string | null;
+  imageUrl: string | null;
   body: string | null;
   bodyGeneratedAt: string | null;
   publishedAt: string | null;
