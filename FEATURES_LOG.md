@@ -1,5 +1,12 @@
 # FEATURES_LOG — Notice (news.muttercorp.com.br)
 
+## 2026-12-03 — Modo claro e escuro (branch `feat/theme-toggle`)
+- Seletor de aparência no cabeçalho (desktop e celular) e na gaveta do menu: **Sistema**, **Claro** e **Escuro**. O padrão segue `prefers-color-scheme`. A escolha fica em `localStorage` (`notice-theme`) e um script no `<head>` aplica `data-theme` / classe `dark` antes da pintura, para não piscar o tema errado.
+- Os tokens visuais já existentes (fundo sage no claro, verde-escuro no escuro) foram mantidos. O laranja dos botões passou de `#c45c26` para `#b44d1c` (contraste AA com o texto claro). Links e "Ler mais" usam `--accent-soft`, que já passava no AA nos dois temas. Anúncios do AdSense não são filtrados nem invertidos.
+- Arquivos: `src/lib/theme.ts`, `src/components/theme/ThemeToggle.tsx`, `globals.css`, `layout.tsx`, `Header.tsx`, `MobileNav.tsx`.
+- Produção (sem merge na `main`): HEAD detached em `a253531` (17:48 America/Sao_Paulo). SHA anterior da `main`: `3340889`. Backup do `.next` anterior: `/root/backups/notice-api/frontend-next-20261203-174031/`.
+- **Rollback:** `cd /apps/production/notice-api/frontend && git checkout main && rm -rf .next && cp -a /root/backups/notice-api/frontend-next-20261203-174031 .next && pm2 restart notice-frontend --update-env && pm2 save`. Sem mudança de banco nem da API.
+
 ## 2026-12-03 — Em alta agora (branch `feat/trending`)
 - **O que é:** página `/em-alta` com as histórias que mais fontes estão cobrindo nas últimas 24 h (agrupadas por assunto, com a matéria principal e "Como outras fontes cobriram"), mais os "assuntos que subiram hoje" (termos cuja participação nas notícias subiu frente aos dias anteriores). Cada assunto leva à busca (`/categoria/tecnologia?q=termo`, noindex). Entrou no menu (desktop e celular), no rodapé e no sitemap; tem JSON-LD (CollectionPage/ItemList + breadcrumb) e ISR de 5 min.
 - **API (repo notice-api):** `GET /articles/trending?hours=24&limit=12`. Agrupamento por palavras do título ponderadas por raridade (IDF), em memória sobre os últimos 7 dias (`src/utils/trending.js`, `getTrending` no repositório), cache de 5 min, **sem migration**. Só entram grupos com 2+ fontes diferentes; spoilers são ignorados. Não depende de IDs estáveis (a ingestão troca os IDs): o resultado é recalculado a cada 5 min e o cache serve o último resultado se o banco falhar. Testes: `npm test` (node:test, 7 casos).
