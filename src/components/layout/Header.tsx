@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
 import { categoryPath, SITE_NAME } from "@/lib/seo";
 import { MenuButton } from "./MobileNav";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const links = [
   { href: "/categoria/tecnologia", label: "Feed" },
@@ -87,7 +88,10 @@ export function Header() {
           )}
         </nav>
 
-        <MenuButton />
+        <div className="flex shrink-0 items-center gap-0.5">
+          <ThemeToggle />
+          <MenuButton />
+        </div>
       </div>
     </header>
   );

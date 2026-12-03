@@ -58,7 +58,7 @@ function InlineBannerCompact({ banner }: { banner: Banner }) {
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-1 text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)]">
+          <p className="line-clamp-1 text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent-soft)]">
             {banner.title}
           </p>
           <p className="mt-0.5 text-xs text-[var(--muted)]">
@@ -88,12 +88,12 @@ function InlineBannerCard({ banner }: { banner: Banner }) {
           <BannerImage banner={banner} className="h-full w-full" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-sm font-medium leading-snug group-hover:text-[var(--accent)]">
+          <p className="line-clamp-2 text-sm font-medium leading-snug group-hover:text-[var(--accent-soft)]">
             {banner.title}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
             {banner.discountPercent != null && banner.discountPercent > 0 && (
-              <span className="rounded bg-[var(--accent)]/15 px-1.5 py-0.5 font-semibold text-[var(--accent)]">
+              <span className="rounded bg-[var(--accent)]/15 px-1.5 py-0.5 font-semibold text-[var(--accent-soft)]">
                 -{banner.discountPercent}%
               </span>
             )}
@@ -103,7 +103,7 @@ function InlineBannerCard({ banner }: { banner: Banner }) {
               </span>
             )}
           </div>
-          <span className="mt-2 inline-block text-xs font-medium text-[var(--accent)]">
+          <span className="mt-2 inline-block text-xs font-medium text-[var(--accent-soft)]">
             Ver oferta ↗
           </span>
         </div>

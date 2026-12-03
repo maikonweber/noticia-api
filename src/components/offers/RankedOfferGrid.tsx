@@ -75,7 +75,7 @@ function RankedCard({ banner, rank }: { banner: Banner; rank: number }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-2.5">
-        <p className="line-clamp-2 text-xs font-medium leading-snug group-hover:text-[var(--accent)]">
+        <p className="line-clamp-2 text-xs font-medium leading-snug group-hover:text-[var(--accent-soft)]">
           {banner.title}
         </p>
         {banner.shop && (

@@ -54,7 +54,7 @@ export function TrendingStories({ stories }: { stories: TrendingStory[] }) {
                       <h2 className="text-lg font-bold leading-snug tracking-tight sm:text-xl">
                         <Link
                           href={articlePath(lead.id)}
-                          className="text-[var(--foreground)] hover:text-[var(--accent)]"
+                          className="text-[var(--foreground)] hover:text-[var(--accent-soft)]"
                         >
                           {lead.title}
                         </Link>
@@ -81,7 +81,7 @@ export function TrendingStories({ stories }: { stories: TrendingStory[] }) {
                             </span>
                             <Link
                               href={articlePath(item.id)}
-                              className="min-w-0 text-[var(--foreground)] hover:text-[var(--accent)]"
+                              className="min-w-0 text-[var(--foreground)] hover:text-[var(--accent-soft)]"
                             >
                               <span className="line-clamp-2">{item.title}</span>
                               {item.sourceName ? (

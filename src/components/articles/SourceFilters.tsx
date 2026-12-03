@@ -37,7 +37,7 @@ export function SourceFilters({
         onClick={() => onChange(undefined)}
         className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium transition-colors sm:py-1 ${
           !selected
-            ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
+            ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent-soft)]"
             : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)]/40"
         }`}
       >
@@ -52,7 +52,7 @@ export function SourceFilters({
             onClick={() => onChange(active ? undefined : src.name)}
             className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-xs font-medium transition-colors sm:py-1 ${
               active
-                ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
+                ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent-soft)]"
                 : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)]/40"
             }`}
           >

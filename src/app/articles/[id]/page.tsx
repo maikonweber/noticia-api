@@ -83,7 +83,7 @@ export default async function ArticlePage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-[var(--muted)]">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link href="/categoria/tecnologia" className="hover:text-[var(--accent)]">
+                <Link href="/categoria/tecnologia" className="hover:text-[var(--accent-soft)]">
                   Início
                 </Link>
               </li>
@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: Props) {
               <li>
                 <Link
                   href={categoryHref}
-                  className="hover:text-[var(--accent)]"
+                  className="hover:text-[var(--accent-soft)]"
                 >
                   {categoryLabel}
                 </Link>
@@ -107,7 +107,7 @@ export default async function ArticlePage({ params }: Props) {
             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
               <Link
                 href={categoryHref}
-                className="rounded-full bg-[var(--elevated)] px-2 py-0.5 font-medium hover:text-[var(--accent)]"
+                className="rounded-full bg-[var(--elevated)] px-2 py-0.5 font-medium hover:text-[var(--accent-soft)]"
               >
                 {categoryLabel}
               </Link>
@@ -196,7 +196,7 @@ export default async function ArticlePage({ params }: Props) {
 
           <p className="mt-8 text-xs text-[var(--muted)]">
             Publicado no {SITE_NAME}. Categoria:{" "}
-            <Link href={categoryHref} className="underline hover:text-[var(--accent)]">
+            <Link href={categoryHref} className="underline hover:text-[var(--accent-soft)]">
               {categoryLabel}
             </Link>
             .

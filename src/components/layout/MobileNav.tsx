@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { CATEGORIES } from "@/lib/categories";
 import { categoryPath } from "@/lib/seo";
 import { InstallAppButton } from "@/components/pwa/InstallAppButton";
+import { ThemeSegmented } from "@/components/theme/ThemeToggle";
 
 const OPEN_EVENT = "notice:open-menu";
 
@@ -88,7 +89,7 @@ export function MobileNav() {
         <ul className="mx-auto grid max-w-md grid-cols-4">
           {tabs.map((t) => {
             const cls = `flex h-16 w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
-              t.active ? "text-[var(--accent)]" : "text-[var(--muted)]"
+              t.active ? "text-[var(--accent-soft)]" : "text-[var(--muted)]"
             }`;
             return (
               <li key={t.key}>
@@ -178,6 +179,7 @@ export function MobileNav() {
                 </a>
               </li>
             </ul>
+            <ThemeSegmented className="mt-6" />
             <div className="mt-6">
               <InstallAppButton />
             </div>

@@ -108,7 +108,7 @@ function SidebarBannerCard({ banner }: { banner: Banner }) {
         <div className="overflow-hidden rounded-lg border border-[var(--border)]">
           <BannerImage banner={banner} className="aspect-[4/3] w-full" />
         </div>
-        <p className="line-clamp-2 text-xs font-medium leading-snug group-hover:text-[var(--accent)]">
+        <p className="line-clamp-2 text-xs font-medium leading-snug group-hover:text-[var(--accent-soft)]">
           {banner.title}
         </p>
         {banner.shop && (
@@ -120,11 +120,11 @@ function SidebarBannerCard({ banner }: { banner: Banner }) {
           </p>
         )}
         {banner.discountPercent != null && banner.discountPercent > 0 && (
-          <p className="text-[10px] font-medium text-[var(--accent)]">
+          <p className="text-[10px] font-medium text-[var(--accent-soft)]">
             -{banner.discountPercent}%
           </p>
         )}
-        <span className="block text-[11px] font-medium text-[var(--accent)] opacity-80 group-hover:opacity-100">
+        <span className="block text-[11px] font-medium text-[var(--accent-soft)] opacity-80 group-hover:opacity-100">
           Ver oferta ↗
         </span>
       </BannerAnchor>

@@ -82,7 +82,7 @@ export function HeroCarousel() {
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col justify-center py-3 pr-3 sm:py-4">
-          <p className="line-clamp-2 text-sm font-medium leading-snug text-[var(--foreground)] group-hover:text-[var(--accent)] sm:text-base">
+          <p className="line-clamp-2 text-sm font-medium leading-snug text-[var(--foreground)] group-hover:text-[var(--accent-soft)] sm:text-base">
             {banner.title}
           </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--muted)]">
@@ -96,7 +96,7 @@ export function HeroCarousel() {
               <span>★ {banner.rating.toFixed(1)}</span>
             )}
           </div>
-          <span className="mt-2 text-xs font-medium text-[var(--accent)] opacity-80 group-hover:opacity-100">
+          <span className="mt-2 text-xs font-medium text-[var(--accent-soft)] opacity-80 group-hover:opacity-100">
             Ver oferta ↗
           </span>
         </div>

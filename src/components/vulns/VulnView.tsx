@@ -264,7 +264,7 @@ export function VulnView({ initialList, initialStats }: Props) {
               {activeFilters > 0 && (
                 <button
                   type="button"
-                  className="min-h-10 px-2 text-sm text-[var(--accent)]"
+                  className="min-h-10 px-2 text-sm text-[var(--accent-soft)]"
                   onClick={() => {
                     setSeverity([]);
                     setKev(false);

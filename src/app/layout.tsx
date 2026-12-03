@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Syne } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { ThemeSync } from "@/components/theme/ThemeToggle";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
@@ -61,8 +63,11 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       className={`${manrope.variable} ${syne.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
+        {/* Aplica o tema antes da pintura para não piscar o tema errado. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {/* Script nativo no <head> evita data-nscript do next/script, que o AdSense às vezes rejeita. */}
         <script
           async
@@ -71,6 +76,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col">
+        <ThemeSync />
         <JsonLd data={buildWebsiteJsonLd()} />
         <QueryProvider>
           <Header />

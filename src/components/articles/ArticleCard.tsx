@@ -54,7 +54,7 @@ export function ArticleCard({ article, highlightQuery }: { article: Article; hig
             <SpoilerReveal enabled={hideSpoiler}>
               <Link
                 href={`/articles/${article.id}`}
-                className="text-[var(--foreground)] after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-[var(--accent)]"
+                className="text-[var(--foreground)] after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-[var(--accent-soft)]"
               >
                 <HighlightedText text={article.title} query={highlightQuery} />
               </Link>
@@ -72,7 +72,7 @@ export function ArticleCard({ article, highlightQuery }: { article: Article; hig
           <div className="relative z-10 flex items-center gap-1 text-sm">
             <Link
               href={`/articles/${article.id}`}
-              className="-ml-2 inline-flex min-h-11 items-center rounded-lg px-2 font-medium text-[var(--accent)] hover:underline sm:min-h-0 sm:py-1"
+              className="-ml-2 inline-flex min-h-11 items-center rounded-lg px-2 font-medium text-[var(--accent-soft)] hover:underline sm:min-h-0 sm:py-1"
             >
               Ler mais
             </Link>

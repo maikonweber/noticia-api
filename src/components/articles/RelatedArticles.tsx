@@ -62,7 +62,7 @@ export function RelatedArticles({
                     <SpoilerReveal enabled={spoiler}>
                       <Link
                         href={`/articles/${item.id}`}
-                        className="line-clamp-3 text-[var(--foreground)] after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-[var(--accent)]"
+                        className="line-clamp-3 text-[var(--foreground)] after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-[var(--accent-soft)]"
                         data-related-by={item.relatedBy}
                       >
                         {item.title}
