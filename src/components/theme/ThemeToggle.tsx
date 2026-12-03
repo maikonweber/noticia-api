@@ -29,8 +29,14 @@ function subscribe(onChange: () => void) {
   };
 }
 
+// useSyncExternalStore exige a mesma referência se nada mudou;
+// um objeto novo a cada chamada causa o erro React #185 (loop de update).
+let snap = SERVER_SNAP;
 function getSnapshot() {
-  return readDomTheme();
+  const next = readDomTheme();
+  if (snap.pref === next.pref && snap.resolved === next.resolved) return snap;
+  snap = next;
+  return snap;
 }
 
 function useTheme() {
