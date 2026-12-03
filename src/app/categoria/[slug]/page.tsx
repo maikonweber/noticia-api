@@ -8,10 +8,15 @@ import { buildCategoryMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ topic?: string }>;
+  searchParams: Promise<{ topic?: string; q?: string }>;
 };
 
 const VALID = new Set(CATEGORIES.map((c) => c.id));
+
+function cleanQuery(q: string | undefined): string | undefined {
+  const v = (q ?? "").trim().slice(0, 80);
+  return v || undefined;
+}
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.id }));
@@ -23,6 +28,13 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     return { title: "Categoria não encontrada" };
   }
   const sp = await searchParams;
+  if (cleanQuery(sp.q)) {
+    // Resultado de busca: não indexar; canonical = categoria
+    return {
+      ...buildCategoryMetadata(slug),
+      robots: { index: false, follow: true },
+    };
+  }
   if (slug === "animes" && sp.topic === "one-piece") {
     const base = buildCategoryMetadata(slug);
     return {
@@ -42,8 +54,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const category = slug as Category;
   const sp = await searchParams;
   const topic = category === "animes" && sp.topic === "one-piece" ? "one-piece" as const : undefined;
+  const initialQuery = cleanQuery(sp.q);
   let initialArticles: ArticlesResponse | undefined;
   try {
+    if (initialQuery) throw new Error("busca: carregada no cliente");
     initialArticles = await fetchArticles({
       category,
       topic,
@@ -57,7 +71,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   return (
     <FeedView
-      key={`${category}:${topic ?? "all"}`}
+      key={`${category}:${topic ?? "all"}:${initialQuery ?? ""}`}
+      initialQuery={initialQuery}
       category={category}
       topic={topic}
       initialArticles={initialArticles}

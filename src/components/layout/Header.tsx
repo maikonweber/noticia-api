@@ -6,6 +6,7 @@ import { MenuButton } from "./MobileNav";
 
 const links = [
   { href: "/categoria/tecnologia", label: "Feed" },
+  { href: "/em-alta", label: "Em alta" },
   { href: "/categoria/animes", label: "Animes" },
   { href: "/vulnerabilidades", label: "CVEs" },
   { href: "/ofertas", label: "Ofertas" },

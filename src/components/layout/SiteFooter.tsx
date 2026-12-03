@@ -58,6 +58,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/em-alta" className="hover:text-[var(--accent-soft)]">
+                Em alta agora
+              </Link>
+            </li>
+            <li>
               <Link
                 href="/vulnerabilidades"
                 className="hover:text-[var(--accent-soft)]"

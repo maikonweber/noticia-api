@@ -153,6 +153,11 @@ export function MobileNav() {
             <p className="eyebrow mb-3 mt-6">Mais</p>
             <ul className="grid grid-cols-2 gap-2 text-sm">
               <li>
+                <Link href="/em-alta" className="flex min-h-12 items-center rounded-xl border border-[var(--border)] px-3">
+                  Em alta agora
+                </Link>
+              </li>
+              <li>
                 <Link href="/vulnerabilidades" className="flex min-h-12 items-center rounded-xl border border-[var(--border)] px-3">
                   Vulnerabilidades (CVEs)
                 </Link>

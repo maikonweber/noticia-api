@@ -11,6 +11,7 @@ import type {
   OfferGroupsResponse,
   RelatedArticlesResponse,
   SourcesResponse,
+  TrendingResponse,
   StatsResponse,
   VulnerabilitiesQuery,
   VulnerabilitiesResponse,
@@ -94,6 +95,32 @@ export async function fetchRelatedArticles(
     return data.items.map(normalizeArticle);
   } catch {
     return [];
+  }
+}
+
+/** Notícias em alta (histórias multi-fonte + termos); nunca lança. */
+export async function fetchTrending(params?: {
+  hours?: number;
+  limit?: number;
+}): Promise<TrendingResponse | null> {
+  try {
+    const data = await apiFetch<TrendingResponse>(
+      `/articles/trending${toSearchParams({
+        hours: params?.hours,
+        limit: params?.limit,
+      })}`,
+      { next: { revalidate: 300 } },
+    );
+    return {
+      ...data,
+      stories: data.stories.map((s) => ({
+        ...s,
+        lead: normalizeArticle(s.lead),
+        items: s.items.map(normalizeArticle),
+      })),
+    };
+  } catch {
+    return null;
   }
 }
 

@@ -39,6 +39,34 @@ export type RelatedArticle = Article & {
   relatedBy: "topic" | "category";
 };
 
+export type TrendingStory = {
+  rank: number;
+  sourceCount: number;
+  articleCount: number;
+  category: string;
+  /** palavras que definem o assunto do grupo */
+  keywords: string[];
+  newestAt: string;
+  lead: Article;
+  /** cobertura de outras fontes (uma por fonte) */
+  items: Article[];
+};
+
+export type TrendingTopic = {
+  term: string;
+  count: number;
+  sourceCount: number;
+  lift: number;
+};
+
+export type TrendingResponse = {
+  generatedAt: string;
+  windowHours: number;
+  analyzed: number;
+  stories: TrendingStory[];
+  topics: TrendingTopic[];
+};
+
 export type RelatedArticlesResponse = {
   articleId: number;
   keywords: string[];

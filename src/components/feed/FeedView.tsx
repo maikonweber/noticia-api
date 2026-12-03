@@ -24,10 +24,12 @@ type Props = {
   topic?: "one-piece";
   /** Primeira página SSR — melhora indexação */
   initialArticles?: ArticlesResponse;
+  /** Busca inicial (ex.: vinda de um assunto em /em-alta via ?q=) */
+  initialQuery?: string;
 };
 
-export function FeedView({ category, topic, initialArticles }: Props) {
-  const [q, setQ] = useState("");
+export function FeedView({ category, topic, initialArticles, initialQuery }: Props) {
+  const [q, setQ] = useState(initialQuery ?? "");
   const [sourceName, setSourceName] = useState<string | undefined>();
   // Com "carregar mais" a lista reinicia sozinha quando os filtros mudam (nova queryKey)
   const resetPage = useCallback(() => {}, []);
